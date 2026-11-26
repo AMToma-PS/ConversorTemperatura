@@ -1,0 +1,30 @@
+name: Ejecutar conversor
+
+on:
+  push:
+
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v5
+
+      - name: Preparar java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '27'
+
+      - name: Compilar
+        run: javac ConversorTemperatura.java ConversorTemperaturaTest.java Main.java
+
+      - name: Ejecutar tests
+        run: java -ea ConversorTemperaturaTest
+
+      - name: Ejecutar Conversor
+        run: java ConversorTemperatura
+
+
+
