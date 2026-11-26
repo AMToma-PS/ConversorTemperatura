@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '27'
+          java-version: '25'
 
       - name: Compilar
         run: javac ConversorTemperatura.java ConversorTemperaturaTest.java Main.java
@@ -24,7 +24,7 @@ jobs:
         run: java -ea ConversorTemperaturaTest
 
       - name: Ejecutar Conversor
-        run: java ConversorTemperatura
+        run: java Main
 
 
 
